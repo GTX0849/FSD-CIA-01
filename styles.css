@@ -1,0 +1,76 @@
+:root {
+    --teal: #1192AF;
+    --orange: #FEA331;
+    --cyan: #62FBF9;
+    --white: #FFFFFF;
+    --teal-dark: #0d6e84;
+    --orange-dark: #e08b22;
+    --text-dark: #0B252C;
+    --text-muted: #4A676E;
+    --bg-main: #FAFCFC;
+    --bg-card: #FFFFFF;
+    --border-light: #E1ECEE;
+    
+    --shadow-sm: 0 4px 6px rgba(11, 37, 44, 0.04);
+    --shadow-md: 0 12px 32px rgba(11, 37, 44, 0.08);
+    --shadow-hover: 0 20px 40px rgba(17, 146, 175, 0.12);
+}
+
+:root.dark-theme {
+    --text-dark: #F0F4F8;
+    --text-muted: #A0AEC0;
+    --bg-main: #0B252C;
+    --bg-card: #112A32;
+    --border-light: #1E4450;
+    
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 20px 40px rgba(17, 146, 175, 0.2);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+}
+
+.logo span { color: var(--teal); }
+
+.card {
+    background-color: var(--bg-card);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fade-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+input.error-state {
+    border-color: var(--orange) !important;
+    background-color: rgba(254, 163, 49, 0.05) !important;
+}
+
+.drag-over {
+    border: 2px dashed var(--teal) !important;
+    background-color: rgba(17, 146, 175, 0.05) !important;
+}
+
+.task-card.dragging { opacity: 0.5; transform: scale(0.98); }
+
+.dark-theme #theme-toggle { background-color: var(--teal); }
+.dark-theme #theme-toggle-knob { transform: translateX(28px); }
+
+#chat-window.chat-open {
+    display: flex;
+    transform: scale(1);
+    opacity: 1;
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Task Flow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="h-screen w-screen overflow-hidden font-sans text-sm md:text-base bg-bgMain text-textDark transition-colors duration-300 flex">
+
+    <aside class="w-64 bg-bgCard border-r border-borderLight flex-col justify-between hidden md:flex z-20 shadow-sm transition-colors duration-300">
+        <div class="p-6">
+            <div class="logo mb-10 text-2xl tracking-tight">Task<span>Flow</span></div>
+            <nav class="space-y-1">
+                <a href="dashboard.html" class="w-full flex items-center p-3 rounded-xl text-textMuted hover:bg-bgMain hover:text-teal transition-all">
+                    <span class="mr-3 text-lg">📊</span> Dashboard
+                </a>
+                <a href="board.html" class="w-full flex items-center p-3 rounded-xl text-textMuted hover:bg-bgMain hover:text-teal transition-all">
+                    <span class="mr-3 text-lg">📋</span> Kanban Board
+                </a>
+                <a href="settings.html" class="w-full flex items-center p-3 rounded-xl bg-teal/10 text-teal font-semibold transition-all">
+                    <span class="mr-3 text-lg">⚙️</span> Settings
+                </a>
+            </nav>
+        </div>
+        <div class="p-6 border-t border-borderLight">
+            <button id="logout-btn" class="w-full flex items-center justify-center p-2 rounded-xl text-orange hover:bg-orange/10 transition font-medium">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full bg-bgMain relative w-full overflow-hidden">
+        
+        <header class="h-16 bg-bgCard/80 backdrop-blur-md border-b border-borderLight flex items-center justify-between px-4 md:px-6 sticky top-0 z-10 transition-colors duration-300">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="md:hidden text-textDark focus:outline-none p-1 rounded-md hover:bg-bgMain transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <h1 class="text-lg md:text-xl font-bold text-textDark tracking-tight truncate">Application Settings</h1>
+            </div>
+            <div class="flex items-center gap-3 md:gap-4 shrink-0">
+                <p id="datetime-display" class="text-[10px] md:text-[11px] font-semibold text-textMuted uppercase tracking-wider text-right hidden sm:block"></p>
+                <div class="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center font-bold text-sm shadow-sm cursor-pointer hover:ring-2 hover:ring-teal/50 transition">AM</div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar fade-in">
+            <div class="max-w-3xl mx-auto space-y-6 pb-12">
+                
+                <div class="card rounded-2xl border border-borderLight shadow-sm overflow-hidden">
+                    <div class="p-5 md:p-6 border-b border-borderLight bg-bgCard">
+                        <h3 class="font-bold text-textDark text-base md:text-lg mb-1">Appearance</h3>
+                        <p class="text-xs md:text-sm text-textMuted">Customize how Task Flow looks on your device.</p>
+                    </div>
+                    <div class="p-5 md:p-6 flex items-center justify-between bg-bgCard">
+                        <div>
+                            <p class="font-medium text-textDark text-sm md:text-base">Dark Mode</p>
+                            <p class="text-xs md:text-sm text-textMuted">Switch between light and dark themes.</p>
+                        </div>
+                        <button id="theme-toggle" class="w-14 h-7 rounded-full bg-borderLight relative transition-colors duration-300 focus:outline-none ring-2 ring-transparent focus:ring-teal/50 shrink-0">
+                            <div class="w-5 h-5 bg-white rounded-full absolute top-1 left-1 shadow-sm transition-transform duration-300 transform" id="theme-toggle-knob"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card rounded-2xl border border-borderLight shadow-sm overflow-hidden">
+                    <div class="p-5 md:p-6 border-b border-borderLight bg-bgCard">
+                        <h3 class="font-bold text-textDark text-base md:text-lg mb-1">Profile Information</h3>
+                        <p class="text-xs md:text-sm text-textMuted">Update your account details and public profile.</p>
+                    </div>
+                    <div class="p-5 md:p-6 space-y-6 bg-bgCard">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                            <div class="w-20 h-20 rounded-xl bg-teal text-white flex items-center justify-center text-3xl font-bold shadow-sm shrink-0">AM</div>
+                            <div>
+                                <button type="button" class="px-4 py-2 bg-bgMain border border-borderLight text-textDark text-sm font-medium rounded-lg hover:border-teal transition mb-2 block">Change Avatar</button>
+                                <p class="text-xs text-textMuted">JPG, GIF or PNG. 1MB max.</p>
+                            </div>
+                        </div>
+                        
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-textMuted mb-1.5 uppercase">First Name</label>
+                                    <input type="text" value="Alex" class="w-full p-2.5 rounded-lg bg-bgMain border border-borderLight focus:outline-none focus:border-teal transition text-sm md:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-textMuted mb-1.5 uppercase">Last Name</label>
+                                    <input type="text" value="Morgan" class="w-full p-2.5 rounded-lg bg-bgMain border border-borderLight focus:outline-none focus:border-teal transition text-sm md:text-base">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-xs font-semibold text-textMuted mb-1.5 uppercase">Email Address</label>
+                                    <input type="email" value="alex.morgan@company.com" class="w-full p-2.5 rounded-lg bg-bgMain border border-borderLight focus:outline-none focus:border-teal transition text-sm md:text-base">
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <button type="button" class="w-full sm:w-auto px-6 py-2.5 bg-teal hover:bg-tealDark text-white font-medium rounded-lg shadow-sm transition">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card rounded-2xl border border-borderLight shadow-sm overflow-hidden">
+                    <div class="p-5 md:p-6 border-b border-borderLight bg-bgCard">
+                        <h3 class="font-bold text-textDark text-base md:text-lg mb-1">Notifications</h3>
+                        <p class="text-xs md:text-sm text-textMuted">Manage how you receive alerts.</p>
+                    </div>
+                    <div class="p-5 md:p-6 space-y-4 bg-bgCard text-xs md:text-sm">
+                        <label class="flex items-start gap-3 cursor-pointer group">
+                            <input type="checkbox" checked class="w-4 h-4 rounded text-teal focus:ring-teal border-borderLight bg-bgMain mt-0.5 shrink-0">
+                            <span class="text-textDark group-hover:text-teal transition">Email me when a task is assigned to me</span>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer group">
+                            <input type="checkbox" checked class="w-4 h-4 rounded text-teal focus:ring-teal border-borderLight bg-bgMain mt-0.5 shrink-0">
+                            <span class="text-textDark group-hover:text-teal transition">Email me when a project deadline is near</span>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 rounded text-teal focus:ring-teal border-borderLight bg-bgMain mt-0.5 shrink-0">
+                            <span class="text-textDark group-hover:text-teal transition">Weekly progress digest</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="chatbot-container"></div>
+        
+    </main>
+</body>
+</html>

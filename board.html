@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban - Task Flow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body class="h-screen w-screen overflow-hidden font-sans text-sm md:text-base bg-bgMain text-textDark transition-colors duration-300 flex">
+
+    <aside class="w-64 bg-bgCard border-r border-borderLight flex-col justify-between hidden md:flex z-20 shadow-sm transition-colors duration-300">
+        <div class="p-6">
+            <div class="logo mb-10 text-2xl tracking-tight">Task<span>Flow</span></div>
+            <nav class="space-y-1">
+                <a href="dashboard.html" class="w-full flex items-center p-3 rounded-xl text-textMuted hover:bg-bgMain hover:text-teal transition-all">
+                    <span class="mr-3 text-lg">📊</span> Dashboard
+                </a>
+                <a href="board.html" class="w-full flex items-center p-3 rounded-xl bg-teal/10 text-teal font-semibold transition-all">
+                    <span class="mr-3 text-lg">📋</span> Kanban Board
+                </a>
+                <a href="settings.html" class="w-full flex items-center p-3 rounded-xl text-textMuted hover:bg-bgMain hover:text-teal transition-all">
+                    <span class="mr-3 text-lg">⚙️</span> Settings
+                </a>
+            </nav>
+        </div>
+        <div class="p-6 border-t border-borderLight">
+            <button id="logout-btn" class="w-full flex items-center justify-center p-2 rounded-xl text-orange hover:bg-orange/10 transition font-medium">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full bg-bgMain relative w-full overflow-hidden">
+        
+        <header class="h-16 bg-bgCard/80 backdrop-blur-md border-b border-borderLight flex items-center justify-between px-4 md:px-6 sticky top-0 z-10 transition-colors duration-300">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="md:hidden text-textDark focus:outline-none p-1 rounded-md hover:bg-bgMain transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <h1 class="text-lg md:text-xl font-bold text-textDark tracking-tight truncate">Sprint Backlog</h1>
+            </div>
+            <div class="flex items-center gap-3 md:gap-4 shrink-0">
+                <p id="datetime-display" class="text-[10px] md:text-[11px] font-semibold text-textMuted uppercase tracking-wider text-right hidden sm:block"></p>
+                <div class="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center font-bold text-sm shadow-sm cursor-pointer hover:ring-2 hover:ring-teal/50 transition">AM</div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar flex flex-col fade-in">
+            <form id="task-form" class="mb-6 card p-4 md:p-5 rounded-2xl border border-borderLight shadow-sm flex flex-col md:flex-row gap-4 items-end">
+                <div class="flex-1 w-full">
+                    <label class="block text-xs font-semibold text-textMuted mb-1 uppercase">Task Title</label>
+                    <input type="text" id="task-title" required minlength="3" class="w-full p-2.5 rounded-lg bg-bgMain border border-borderLight focus:outline-none focus:border-teal text-sm md:text-base">
+                </div>
+                <div class="w-full md:w-48">
+                    <label class="block text-xs font-semibold text-textMuted mb-1 uppercase">Priority</label>
+                    <select id="task-priority" class="w-full p-2.5 rounded-lg bg-bgMain border border-borderLight focus:outline-none focus:border-teal text-sm md:text-base">
+                        <option value="Low">Low</option>
+                        <option value="High" selected>High</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full md:w-auto px-6 py-2.5 bg-teal hover:bg-tealDark text-white rounded-lg shadow-sm font-medium transition">Add Task</button>
+            </form>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 flex-1 min-h-[500px]">
+                <div class="flex flex-col bg-bgCard/50 rounded-2xl border border-borderLight p-3 md:p-4" data-status="todo">
+                    <h3 class="font-bold text-textDark mb-3 md:mb-4 px-1">To Do</h3>
+                    <div class="drop-zone flex-1 flex flex-col gap-3 rounded-xl min-h-[150px] md:min-h-[100px] transition-colors"></div>
+                </div>
+                <div class="flex flex-col bg-bgCard/50 rounded-2xl border border-borderLight p-3 md:p-4" data-status="inprogress">
+                    <h3 class="font-bold text-textDark mb-3 md:mb-4 px-1">In Progress</h3>
+                    <div class="drop-zone flex-1 flex flex-col gap-3 rounded-xl min-h-[150px] md:min-h-[100px] transition-colors"></div>
+                </div>
+                <div class="flex flex-col bg-bgCard/50 rounded-2xl border border-borderLight p-3 md:p-4" data-status="done">
+                    <h3 class="font-bold text-textDark mb-3 md:mb-4 px-1">Done</h3>
+                    <div class="drop-zone flex-1 flex flex-col gap-3 rounded-xl min-h-[150px] md:min-h-[100px] transition-colors"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="chatbot-container"></div>
+    </main>
+</body>
+</html>
